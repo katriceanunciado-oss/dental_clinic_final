@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Availability - Dental Clinic</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="images/logo.png" alt="Dental Clinic Logo">
+                <h2>Dental Clinic</h2>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="dentist-dashboard.html"><span class="nav-item"><img src="images/dashboard.png" alt="Dashboard" class="icon">Dashboard</span></a></li>
+                <li><a href="dentist-availability.html" class="active"><span class="nav-item"><img src="images/bookAppointment.png" alt="Availability" class="icon">Set Availability</span></a></li>
+                <li><a href="dentist-clients.html"><span class="nav-item"><img src="images/clients.png" alt="Clients" class="icon">Clients</span></a></li>
+                <li><a href="dentist-history.html"><span class="nav-item"><img src="images/appointment.png" alt="History" class="icon">Appointment History</span></a></li>
+                <li><a href="profile.html"><span class="nav-item"><img src="images/profile.png" alt="My Profile" class="icon">My Profile</span></a></li>
+                <li><a href="#" onclick="logout()"><span class="nav-item"><img src="images/logout.png" alt="Logout" class="icon">Logout</span></a></li>
+            </ul>
+        </div>
+        <div class="main-content">
+            <div class="header">
+                <h1>My Available Schedule</h1>
+                <div id="notification-area"></div>
+            </div>
+
+            <div class="card">
+                <h3>Set Availability</h3>
+                <p style="color:var(--text-muted); font-size:15px; margin-top:0; margin-bottom:15px;">
+                    Tap a date to set your available hours
+                </p>
+                <div id="avail-calendar-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Time-slot picker modal -->
+    <div id="avail-time-modal" class="modal">
+        <div class="modal-content" style="max-width:520px;">
+            <span class="close" onclick="closeModal('avail-time-modal')">&times;</span>
+            <h3 id="avail-time-modal-title" style="margin-bottom:6px;">Select Available Times</h3>
+            <p id="avail-time-modal-header" style="margin:0 0 6px 0; color:var(--dark-color); font-weight:600;"></p>
+            <p id="avail-time-modal-sub" style="color:var(--text-muted); font-size:13px; margin-bottom:18px;">
+                Tick the hours you are available on this date.
+            </p>
+            <div id="avail-time-grid" class="time-slot-grid"></div>
+            <div style="display:flex; gap:10px; margin-top:22px;">
+                <button type="button" class="btn-action btn-danger" style="flex:1; padding:11px;"
+                        onclick="closeModal('avail-time-modal')">Cancel</button>
+                <button type="button" id="avail-submit-btn" class="btn-action btn-primary" style="flex:2; padding:11px;"
+                        onclick="submitAvailabilitySlots()">Add Availability</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initDentistAvailabilityCalendar();
+        });
+    </script>
+</body>
+</html>

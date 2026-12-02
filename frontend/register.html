@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Dental Clinic</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-register-page">
+    <div class="auth-split">
+        <main class="auth-main">
+            <div class="auth-card">
+                <div class="auth-container-header">
+                    <img src="images/LogoColored.png" alt="Dental Clinic Logo">
+                    <h2>Dental Clinic</h2>
+                </div>
+                <h3>Register Account</h3>
+                <div class="registration-progress" aria-label="Registration progress">
+                    <span class="registration-progress-step active" data-step-indicator="1">1. Personal</span>
+                    <span class="registration-progress-step" data-step-indicator="2">2. Account</span>
+                    <span class="registration-progress-step" data-step-indicator="3">3. Security</span>
+                </div>
+                <form id="register-form">
+                    <section class="registration-step" data-step="1">
+                        <h4>Personal Information</h4>
+                        <div class="form-group"><label for="full_name">Full Name</label><input type="text" id="full_name" maxlength="50" placeholder="Enter your full name" autocomplete="name" required></div>
+                        <div class="form-group"><label for="dob">Date of Birth</label><input type="date" id="dob" required></div>
+                        <div class="form-group"><label for="contact_number">Contact Number</label><input type="tel" id="contact_number" placeholder="Enter your contact number" autocomplete="tel" required></div>
+                    </section>
+                    <section class="registration-step" data-step="2" hidden>
+                        <h4>Account Information</h4>
+                        <div class="form-group"><label for="email">Email</label><input type="email" id="email" placeholder="Enter your email address" autocomplete="email" required></div>
+                        <div class="form-group"><label for="password">Password</label><input type="password" id="password" minlength="8" placeholder="Create a password (at least 8 characters)" autocomplete="new-password" required></div>
+                        <div class="form-group"><label for="confirm_password">Confirm Password</label><input type="password" id="confirm_password" minlength="8" placeholder="Re-enter your password" autocomplete="new-password" required></div>
+                    </section>
+                    <section class="registration-step" data-step="3" hidden>
+                        <h4>Security & Verification</h4>
+                        <fieldset class="form-group"><legend>Three Security Questions</legend><p>Choose three different questions. Answers are case-insensitive; keep them private.</p>
+                            <label for="security_q1">Security Question 1</label><select id="security_q1" required><option value="">Choose a question</option></select>
+                            <label for="security_a1">Your Answer</label><input id="security_a1" type="password" minlength="3" placeholder="Enter your first answer" autocomplete="off" required>
+                            <label for="security_q2">Security Question 2</label><select id="security_q2" required><option value="">Choose a question</option></select>
+                            <label for="security_a2">Your Answer</label><input id="security_a2" type="password" minlength="3" placeholder="Enter your second answer" autocomplete="off" required>
+                            <label for="security_q3">Security Question 3</label><select id="security_q3" required><option value="">Choose a question</option></select>
+                            <label for="security_a3">Your Answer</label><input id="security_a3" type="password" minlength="3" placeholder="Enter your third answer" autocomplete="off" required>
+                        </fieldset>
+                        <div class="form-group"><label for="captcha">CAPTCHA: <strong id="captcha-question">Loading...</strong></label><input type="hidden" id="challenge_id"><input id="captcha" required inputmode="numeric" placeholder="Enter CAPTCHA answer"><button type="button" onclick="loadCaptcha()" class="captcha-refresh">New CAPTCHA</button></div>
+                        <div class="form-group"><label><input type="checkbox" id="privacy_consent" required> I have read the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a> and agree to the processing of my personal data under RA 10173.</label></div>
+                    </section>
+                    <div class="registration-navigation">
+                        <button type="button" id="registration-back" class="registration-secondary" hidden>Back</button>
+                        <button type="button" id="registration-next">Next</button>
+                        <button type="submit" id="registration-submit" hidden>Register</button>
+                    </div>
+                </form>
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="index.html">Login here</a></p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/app.js"></script>
+    <script>
+        document.getElementById('register-form').addEventListener('submit', function (event) {
+            if (registrationStep !== 3 || !validateRegistrationStep(3)) {
+                event.preventDefault();
+                return;
+            }
+            handleRegister(event);
+        });
+        let registrationStep = 1;
+        const sections = [...document.querySelectorAll('.registration-step')];
+        function showRegistrationStep(step) {
+            registrationStep = step;
+            sections.forEach(section => { section.hidden = Number(section.dataset.step) !== step; });
+            document.querySelectorAll('[data-step-indicator]').forEach(el => {
+                const number = Number(el.dataset.stepIndicator);
+                el.classList.toggle('active', number === step);
+                el.classList.toggle('completed', number < step);
+            });
+            document.getElementById('registration-back').hidden = step === 1;
+            document.getElementById('registration-next').hidden = step === 3;
+            document.getElementById('registration-submit').hidden = step !== 3;
+        }
+        function validateRegistrationStep(step) {
+            const section = sections[step - 1];
+            for (const field of section.querySelectorAll('input, select')) {
+                if (!field.checkValidity()) {
+                    field.reportValidity();
+                    return false;
+                }
+            }
+            if (step === 2 && document.getElementById('password').value !== document.getElementById('confirm_password').value) {
+                alert('Passwords do not match.');
+                document.getElementById('confirm_password').focus();
+                return false;
+            }
+            if (step === 3) {
+                const questions = [1,2,3].map(i => document.getElementById('security_q' + i).value);
+                if (new Set(questions).size !== 3) {
+                    alert('Please choose three different security questions.');
+                    return false;
+                }
+            }
+            return true;
+        }
+        document.getElementById('registration-next').addEventListener('click', () => {
+            if (validateRegistrationStep(registrationStep)) showRegistrationStep(registrationStep + 1);
+        });
+        document.getElementById('registration-back').addEventListener('click', () => showRegistrationStep(registrationStep - 1));
+        showRegistrationStep(1);
+    </script>
+</body>
+</html>

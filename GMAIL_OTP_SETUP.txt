@@ -1,0 +1,17 @@
+DENTAL CLINIC - REGISTRATION OTP FIX
+
+1. Start MySQL in XAMPP.
+2. Enable 2-Step Verification on the Gmail sender account.
+3. Create a 16-character Google App Password at https://myaccount.google.com/apppasswords
+   Some school-managed accounts do not permit App Passwords; use a personal Gmail sender if permitted.
+4. Double-click START_WITH_GMAIL_OTP.bat.
+5. Enter the sender Gmail and Google App Password when prompted (hidden input).
+6. The launcher checks Gmail SMTP authentication BEFORE starting the Python server.
+7. Visit http://localhost:5000/register.html and register using an email inbox you can access.
+8. If the account was already saved but unverified, visit verify-otp.html and click Resend OTP.
+   Resend has a 60-second cooldown and a limit of 3 retries per verification session.
+9. Check inbox and Spam. The code expires in 5 minutes.
+
+No password is saved to the ZIP, source files, or permanent environment settings.
+Gmail may reject login if App Passwords are disabled by an institutional administrator.
+A successful SMTP login confirms authentication, not guaranteed inbox delivery.

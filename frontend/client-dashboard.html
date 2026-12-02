@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Dental Clinic</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="images/logo.png" alt="Dental Clinic Logo">
+                <h2>Dental Clinic</h2>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="client-dashboard.html" class="active"><span class="nav-item"><img src="images/dashboard.png" alt="Dashboard" class="icon">Dashboard</span></a></li>
+                <li><a href="book-appointment.html"><span class="nav-item"><img src="images/bookAppointment.png" alt="Book Appointment" class="icon">Book Appointment</span></a></li>
+                <li><a href="client-followups.html"><span class="nav-item"><img src="images/services.png" alt="Post Treatment" class="icon">Post Treatment</span></a></li>
+                <li><a href="profile.html"><span class="nav-item"><img src="images/profile.png" alt="My Profile" class="icon">My Profile</span></a></li>
+                <li><a href="#" onclick="logout()"><span class="nav-item"><img src="images/logout.png" alt="Logout" class="icon">Logout</span></a></li>
+            </ul>
+        </div>
+        <div class="main-content">
+            <div class="header">
+                <h1>Welcome, <span id="client-name">Client</span></h1>
+                <div id="notification-area"></div>
+            </div>
+            <div class="card">
+                <h3>Services Offered</h3>
+                <p style="color:#666;margin-bottom:14px;">Browse the dental services available at our clinic.</p>
+                <div id="client-services-list" class="services-grid services-grid-readonly"></div>
+            </div>
+            <div class="card">
+                <h3>Appointments Calendar</h3>
+                <p style="color:#666;margin-bottom:10px;">Dates with your appointments are highlighted. Click a date to view its details.</p>
+                <div id="dashboard-calendar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Day detail modal -->
+    <div id="dash-day-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('dash-day-modal')">&times;</span>
+            <h2 id="dash-day-header"></h2>
+            <div id="dash-day-body"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('client-name').innerText = getName() || 'Client';
+            initDashboardCalendar('client');
+            loadNotifications();
+            loadClientServices();
+        });
+    </script>
+</body>
+</html>

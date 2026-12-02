@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Dental Clinic</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="images/logo.png" alt="Dental Clinic Logo">
+                <h2>Dental Clinic</h2>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="admin-dashboard.html" class="active"><span class="nav-item"><img src="images/dashboard.png" alt="Dashboard" class="icon">Dashboard</span></a></li>
+                <li><a href="admin-clients.html"><span class="nav-item"><img src="images/clients.png" alt="Clients" class="icon">Clients</span></a></li>
+                <li><a href="admin-dentists.html"><span class="nav-item"><img src="images/dentists.png" alt="Dentists" class="icon">Dentists</span></a></li>
+                <li><a href="admin-services.html"><span class="nav-item"><img src="images/services.png" alt="Services" class="icon">Services</span></a></li>
+                <li><a href="admin-history.html"><span class="nav-item"><img src="images/appointment.png" alt="History" class="icon">Records History</span></a></li>
+                <li><a href="admin-archives.html"><span class="nav-item"><img src="images/archive.png" alt="Archives" class="icon">Archived Accounts</span></a></li>
+                <li><a href="profile.html"><span class="nav-item"><img src="images/profile.png" alt="My Profile" class="icon">My Profile</span></a></li>
+                <li><a href="#" onclick="logout()"><span class="nav-item"><img src="images/logout.png" alt="Logout" class="icon">Logout</span></a></li>
+            </ul>
+        </div>
+        <div class="main-content">
+            <div class="header">
+                <h1>Welcome, <span id="admin-name">Admin</span></h1>
+            </div>
+            <div class="stats-grid">
+                <a href="admin-clients.html" class="stat-card stat-clients">
+                    <div class="stat-number" id="stat-clients">0</div>
+                    <div class="stat-label">Clients</div>
+                </a>
+                <a href="admin-dentists.html" class="stat-card stat-dentists">
+                    <div class="stat-number" id="stat-dentists">0</div>
+                    <div class="stat-label">Dentists</div>
+                </a>
+                <a href="admin-services.html" class="stat-card stat-services">
+                    <div class="stat-number" id="stat-services">0</div>
+                    <div class="stat-label">Services</div>
+                </a>
+                <a href="admin-archives.html" class="stat-card stat-archived">
+                    <div class="stat-number" id="stat-archived">0</div>
+                    <div class="stat-label">Archived Accounts</div>
+                </a>
+            </div>
+            <div class="card">
+                <h3>Appointments Calendar</h3>
+                <p style="color:#666;margin-bottom:10px;">Dates with appointments are highlighted. Click a date to see all appointments on that day.</p>
+                <div id="dashboard-calendar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Day detail modal -->
+    <div id="dash-day-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('dash-day-modal')">&times;</span>
+            <h2 id="dash-day-header"></h2>
+            <div id="dash-day-body"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('admin-name').innerText = getName() || 'Admin';
+            initDashboardCalendar('admin');
+            loadAdminStats();
+        });
+    </script>
+<a href="admin-security.html" style="position:fixed;right:18px;bottom:18px;background:#1677a3;color:white;padding:12px;border-radius:10px;z-index:999">Security Monitoring</a></body>
+</html>

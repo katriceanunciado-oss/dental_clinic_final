@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Dental Clinic</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .login-error {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin: 14px 0;
+            font-size: 13px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .login-error[hidden] {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="login-register-page">
+
+    <div class="auth-split">
+
+        <aside class="auth-side">
+        </aside>
+
+        <main class="auth-main">
+
+            <div class="auth-card">
+
+                <div class="auth-container-header">
+                    <img src="images/LogoColored.png"
+                         alt="Dental Clinic Logo">
+                    <h2>Dental Clinic</h2>
+                </div>
+
+                <h3>Login Account</h3>
+
+                <!-- Invalid Login Message -->
+                <div id="login-error"
+                     class="login-error"
+                     role="alert"
+                     aria-live="assertive"
+                     hidden>
+                </div>
+
+                <!-- Registration Success Message -->
+                <div id="registration-success"
+                     role="status"
+                     aria-live="polite"
+                     hidden
+                     style="
+                        background:#e8f7ed;
+                        color:#176b38;
+                        border:1px solid #b9e5c5;
+                        border-radius:8px;
+                        padding:12px 14px;
+                        margin:14px 0;
+                        font-weight:600;
+                        text-align:center;
+                     ">
+                    ✓ Successfully Registered! You can now log in.
+                </div>
+
+                <form id="login-form">
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email">Email</label>
+
+                        <input type="email"
+                               id="email"
+                               placeholder="Enter your email address"
+                               autocomplete="email"
+                               required>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <input type="password"
+                               id="password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+                    </div>
+
+                    <!-- CAPTCHA -->
+                    <div class="form-group">
+
+                        <label for="captcha">
+                            CAPTCHA:
+                            <strong id="captcha-question">
+                                Loading...
+                            </strong>
+                        </label>
+
+                        <input type="hidden" id="challenge_id">
+
+                        <input id="captcha"
+                               required
+                               inputmode="numeric"
+                               placeholder="Enter answer">
+
+                        <button type="button"
+                                onclick="loadCaptcha()"
+                                class="captcha-refresh">
+                            New CAPTCHA
+                        </button>
+
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit">
+                        Login
+                    </button>
+
+                    <!-- Lockout Countdown -->
+                    <p id="login-lock-countdown"
+                       role="status"
+                       aria-live="polite"
+                       hidden
+                       style="
+                            color:#b42318;
+                            font-weight:600;
+                            margin-top:10px;
+                       ">
+                    </p>
+
+                    <!-- Forgot Password -->
+                    <p id="forgot-password-hint" hidden>
+                        <a href="forgot-password.html">
+                            Forgot Password?
+                        </a>
+                    </p>
+
+                </form>
+
+                <!-- Registration Link -->
+                <div class="auth-footer">
+                    <p>
+                        Don't have an account?
+                        <a href="register.html">Register here</a>
+                    </p>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="js/app.js"></script>
+
+    <script>
+        const loginForm = document.getElementById('login-form');
+        const loginError = document.getElementById('login-error');
+
+        // Preserve the original browser alert
+        const originalAlert = window.alert.bind(window);
+
+        // Display invalid login message inside the login card
+        window.alert = function(message) {
+
+            const errorMessage = String(message || '');
+
+            if (
+                /invalid username or password/i.test(errorMessage) ||
+                /invalid email or password/i.test(errorMessage) ||
+                /incorrect password/i.test(errorMessage) ||
+                /invalid credentials/i.test(errorMessage)
+            ) {
+                loginError.textContent =
+                    'Invalid username or password.';
+
+                loginError.hidden = false;
+
+                return;
+            }
+
+            // Preserve other existing alerts
+            originalAlert(message);
+        };
+
+        // Clear previous error when submitting again
+        loginForm.addEventListener('submit', function(event) {
+
+            loginError.hidden = true;
+            loginError.textContent = '';
+
+            handleLogin(event);
+        });
+
+        // Clear error when editing email or password
+        document.getElementById('email')
+            .addEventListener('input', function() {
+                loginError.hidden = true;
+            });
+
+        document.getElementById('password')
+            .addEventListener('input', function() {
+                loginError.hidden = true;
+            });
+
+        // Registration success message
+        if (
+            sessionStorage.getItem('registration_success') === '1'
+        ) {
+            sessionStorage.removeItem('registration_success');
+
+            const banner = document.getElementById(
+                'registration-success'
+            );
+
+            banner.hidden = false;
+
+            setTimeout(() => {
+                banner.hidden = true;
+            }, 6000);
+        }
+    </script>
+<script src="js/app.js"></script>
+
+<script>
+    document.getElementById('login-form')
+        .addEventListener('submit', handleLogin);
+</script>
+
+</body>
+</html>

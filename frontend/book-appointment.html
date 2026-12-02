@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - Dental Clinic</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="images/logo.png" alt="Dental Clinic Logo">
+                <h2>Dental Clinic</h2>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="client-dashboard.html"><span class="nav-item"><img src="images/dashboard.png" alt="Dashboard" class="icon">Dashboard</span></a></li>
+                <li><a href="book-appointment.html" class="active"><span class="nav-item"><img src="images/bookAppointment.png" alt="Book Appointment" class="icon">Book Appointment</span></a></li>
+                <li><a href="client-followups.html"><span class="nav-item"><img src="images/services.png" alt="Post Treatment" class="icon">Post Treatment</span></a></li>
+                <li><a href="profile.html"><span class="nav-item"><img src="images/profile.png" alt="My Profile" class="icon">My Profile</span></a></li>
+                <li><a href="#" onclick="logout()"><span class="nav-item"><img src="images/logout.png" alt="Logout" class="icon">Logout</span></a></li>
+            </ul>
+        </div>
+        <div class="main-content">
+            <div class="header">
+                <h1>Book an Appointment</h1>
+                <div id="notification-area"></div>
+            </div>
+
+            <form id="booking-form">
+                <div class="booking-layout">
+                    <div class="booking-left">
+                        <div class="card booking-step-card">
+                            <div class="step-head">
+                                <span class="step-num">1</span>
+                                <h3>Select Dentist</h3>
+                            </div>
+                            <div class="form-group" style="margin:0;">
+                                <select id="dentist_id" required onchange="onDentistChange()">
+                                    <option value="">Select a dentist</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="card booking-step-card">
+                            <div class="step-head">
+                                <span class="step-num">2</span>
+                                <h3>Select Service</h3>
+                            </div>
+                            <div class="form-group" style="margin:0;">
+                                <select id="service_id" required>
+                                    <option value="">Select a service</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="card booking-step-card">
+                            <div class="step-head">
+                                <span class="step-num">3</span>
+                                <h3>Select Available Date</h3>
+                            </div>
+                            <p id="calendar-help" style="color:var(--text-muted); font-size:15px; margin-bottom:14px;">
+                                Choose a dentist to see their available dates.
+                            </p>
+                            <div id="calendar-container"></div>
+                            <input type="hidden" id="selected-date">
+                        </div>
+
+                        <div class="card booking-step-card" id="time-selection" style="display:none;">
+                            <div class="step-head">
+                                <span class="step-num">4</span>
+                                <h3>Select Available Time</h3>
+                            </div>
+                            <p id="time-help" style="color:var(--text-muted); font-size:15px; margin:0 0 12px 0;">
+                                Pick an available time slot.
+                            </p>
+                            <div id="time-chip-grid" class="time-chip-grid"></div>
+                            <input type="hidden" id="time" required>
+                        </div>
+
+                        <div id="booking-summary" class="card booking-summary" style="display:none;">
+                            <h3>Booking Summary</h3>
+                            <ul id="booking-summary-list"></ul>
+                            <button type="submit" id="submit-btn" style="margin-top:12px;">Confirm Appointment</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        async function onDentistChange() {
+            const dentistId = document.getElementById('dentist_id').value;
+            selectedCalendarDate = null;
+            document.getElementById('selected-date').value = '';
+            document.getElementById('time-selection').style.display = 'none';
+            document.getElementById('booking-summary').style.display = 'none';
+            document.getElementById('time').value = '';
+
+            const help = document.getElementById('calendar-help');
+            if (!dentistId) {
+                calendarAvailability = [];
+                calendarBookedDates = {};
+                renderEmptyBookingCalendar();
+                help.textContent = 'Choose a dentist to see their available dates.';
+                return;
+            }
+            help.textContent = 'Tap an available (highlighted) date to view open time slots.';
+            await renderBookingCalendar(dentistId);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadBookingForm();
+            loadNotifications();
+            // Show calendar immediately (without dentist selection)
+            renderEmptyBookingCalendar();
+
+            document.getElementById('service_id').addEventListener('change', updateBookingSummary);
+        });
+
+        document.getElementById('booking-form').addEventListener('submit', handleBooking);
+    </script>
+</body>
+</html>

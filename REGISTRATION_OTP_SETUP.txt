@@ -1,0 +1,31 @@
+DENTAL CLINIC - REGISTRATION AND EMAIL OTP SETUP
+
+1. Start MySQL in XAMPP.
+2. In PowerShell, change into the dental_clinic_final folder.
+3. Configure SMTP in that SAME PowerShell window:
+
+$env:SMTP_HOST="smtp.gmail.com"
+$env:SMTP_PORT="587"
+$env:SMTP_USER="YOUR_SENDER_GMAIL@gmail.com"
+$env:SMTP_PASSWORD=Read-Host "Enter NEW Google App Password"
+$env:SMTP_PASSWORD=$env:SMTP_PASSWORD.Replace(" ","")
+$env:SMTP_FROM=$env:SMTP_USER
+python app.py
+
+4. Open http://localhost:5000/register.html
+5. Register using a real email address you can access. The system saves the account
+   as UNVERIFIED in MySQL, then emails a six-digit OTP to THAT registered email.
+6. Enter the OTP on verify-otp.html within 5 minutes.
+7. Successful verification redirects to Login with the registered email prefilled.
+8. Enter your password to log in. The existing LOGIN OTP security is still enabled;
+   enter the login OTP to access your Client Dashboard.
+
+IMPORTANT:
+- Sender Gmail is the account used in SMTP_USER; registered Gmail is the RECIPIENT.
+- Google App Passwords require an eligible Google account with 2-Step Verification.
+- If mail fails, the unverified account remains saved. Correct SMTP settings,
+  restart Python and re-register with the SAME email/password, or use Resend OTP
+  on the verification page while the pending session is active.
+- OTP emails cannot be sent unless SMTP is configured and Google permits SMTP access.
+- Never put an App Password in project files or share it. Revoke previously exposed passwords.
+- This project requires an existing, running MySQL database and its schema.

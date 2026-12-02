@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archived Accounts - Dental Clinic</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="images/logo.png" alt="Dental Clinic Logo">
+                <h2>Dental Clinic</h2>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="admin-dashboard.html"><span class="nav-item"><img src="images/dashboard.png" alt="Dashboard" class="icon">Dashboard</span></a></li>
+                <li><a href="admin-clients.html"><span class="nav-item"><img src="images/clients.png" alt="Clients" class="icon">Clients</span></a></li>
+                <li><a href="admin-dentists.html"><span class="nav-item"><img src="images/dentists.png" alt="Dentists" class="icon">Dentists</span></a></li>
+                <li><a href="admin-services.html"><span class="nav-item"><img src="images/services.png" alt="Services" class="icon">Services</span></a></li>
+                <li><a href="admin-history.html"><span class="nav-item"><img src="images/appointment.png" alt="History" class="icon">Records History</span></a></li>
+                <li><a href="admin-archives.html" class="active"><span class="nav-item"><img src="images/archive.png" alt="Archives" class="icon">Archived Accounts</span></a></li>
+                <li><a href="profile.html"><span class="nav-item"><img src="images/profile.png" alt="My Profile" class="icon">My Profile</span></a></li>
+                <li><a href="#" onclick="logout()"><span class="nav-item"><img src="images/logout.png" alt="Logout" class="icon">Logout</span></a></li>
+            </ul>
+        </div>
+        <div class="main-content">
+            <div class="header">
+                <h1>Archived Accounts</h1>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-search">
+                        <input type="text" id="archives-search" placeholder="Search Archived Accounts" oninput="filterTableRows('archived-users-list', this.value)">
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Contact</th>
+                            <th>Account Type</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="archived-users-list"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client History Modal -->
+    <div id="client-history-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('client-history-modal')">&times;</span>
+            <h2>Appointment History</h2>
+            <div id="client-history-detail"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadArchivedUsers);
+    </script>
+</body>
+</html>

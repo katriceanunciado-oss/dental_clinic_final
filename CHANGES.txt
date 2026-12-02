@@ -1,0 +1,25 @@
+CHANGES (dental_clinic_final - revision 2)
+==========================================
+
+Client-side UI rebalanced:
+
+1. frontend/client-dashboard.html
+   - Removed the large "Post-Treatment Follow-up Messages" card from the dashboard.
+   - Added a new sidebar nav item "Post Treatment" placed directly below "Book Appointment".
+   - Removed the loadClientFollowups() call from the dashboard's DOMContentLoaded script
+     (it now runs on the dedicated page).
+
+2. frontend/client-followups.html  (NEW FILE)
+   - Dedicated page that shows the Post-Treatment Follow-up Messages UI.
+   - Uses the same sidebar; "Post Treatment" is marked as active.
+   - On load it calls loadNotifications() and loadClientFollowups() (existing functions
+     in js/app.js -- no JS changes required).
+
+No backend, database, or AI logic was changed. All previous endpoints, tables
+(follow_up_messages), and the backend/ai_followup.py module remain identical to
+revision 1.
+
+To apply on top of an existing revision-1 deployment:
+   - Replace frontend/client-dashboard.html
+   - Add frontend/client-followups.html
+   No database migration or backend restart required.

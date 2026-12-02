@@ -1,0 +1,12 @@
+DENTIST SELECTION - SETUP GUIDE
+
+1. Start XAMPP MySQL and run python app.py in this project folder.
+2. Log in with an existing ADMIN account.
+3. Go to Dentists > Add Dentist. Enter the real dentist name, specialization, unique email, password and optional details. Click Create Dentist Account.
+4. Repeat for each dentist you want clients to choose from.
+5. Log in as a CLIENT, open Book Appointment, and refresh (Ctrl+F5).
+6. The Select Dentist dropdown automatically lists non-archived dentists from your MySQL dentists table. Select a dentist, service, date, and time.
+7. If the dropdown says No dentists available, confirm that dentists were created successfully and the database is connected.
+
+The system does not use hard-coded or fictional dentist accounts. Existing database dentist records are shown automatically.
+NOTE: This update improves dentist loading and empty/error states; it does not create accounts or change existing passwords.
